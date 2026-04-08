@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrnly — Your Hiring Team, Done.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0e0e0e;
+    --white: #fafaf8;
+    --cream: #f4f1ea;
+    --accent: #c8f55a;
+    --muted: #6b6b6b;
+    --border: #e0ddd5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 70px;
+    padding-bottom: 30px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    background: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: right;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    max-width: 200px;
+  }
+
+  /* HERO */
+  .hero {
+    margin-bottom: 60px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+    max-width: 580px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* THE PROBLEM */
+  .problem-block {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 50px;
+  }
+
+  .problem-block .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .problem-block h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .problem-block p {
+    font-size: 15px;
+    color: #aaa;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* WHAT WE DO */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+
+  .card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .card .icon {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    margin-bottom: 50px;
+  }
+
+  .step {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step:last-child {
+    border-bottom: none;
+  }
+
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--border);
+    line-height: 1;
+    min-width: 40px;
+  }
+
+  .step-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* PRICING */
+  .pricing-block {
+    border: 1.5px solid var(--black);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-block::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 160px; height: 160px;
+    background: var(--accent);
+    border-radius: 50%;
+    transform: translate(50%, -50%);
+    opacity: 0.4;
+  }
+
+  .pricing-block .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .pricing-block h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .pricing-block p {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 400px;
+    line-height: 1.7;
+  }
+
+  .pricing-compare {
+    margin-top: 24px;
+    display: flex;
+    gap: 30px;
+  }
+
+  .compare-item {
+    font-size: 13px;
+  }
+
+  .compare-item .compare-label {
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2px;
+  }
+
+  .compare-item .compare-val {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .compare-item .compare-val.good {
+    color: #2a7a2a;
+  }
+
+  .compare-item .compare-val.bad {
+    color: #a33;
+    text-decoration: line-through;
+  }
+
+  /* CTA */
+  .cta {
+    background: var(--accent);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .cta p {
+    font-size: 15px;
+    color: #444;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .cta a {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 50px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo"><span>Wrnly</span></div>
+    <div class="tagline">Your entire hiring function. One annual fee.</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Stop hiring recruiters. <em>Start hiring people.</em></h1>
+    <p>Wrnly replaces your entire recruiting function with a dedicated embedded team and a pre-vetted global talent pool — all for one flat annual fee.</p>
+  </div>
+
+  <!-- THE PROBLEM -->
+  <div class="problem-block">
+    <div class="label">The problem</div>
+    <h2>Most companies are spending $200K+ on hiring and still losing.</h2>
+    <p>Recruiters disappear after placement. Agency fees eat your budget. Your TA team is too small or too overwhelmed. Roles sit open for 60, 90, 120 days. Every week a role stays empty is a week your growth slows down.</p>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <div class="section-label">What you get</div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">👥</div>
+      <h3>Your Dedicated Team</h3>
+      <p>A full hiring team embedded into your business. Slack access, weekly syncs, dashboards. Not a freelancer. A team.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Pre-Vetted Talent Pool</h3>
+      <p>Candidates already assessed on skills, culture, language, and behaviour. We are not starting from zero when you open a role.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>Global and Compliant</h3>
+      <p>Cross-border hiring, contracts, taxes, and benefits. All handled. No extra vendor. No extra fee.</p>
+    </div>
+    <div class="card">
+      <div class="icon">∞</div>
+      <h3>Unlimited Roles</h3>
+      <p>Hire as many people as you need within the year. You pay once and hire as much as your growth requires.</p>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section-label">How it works</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h4>You tell us what you need</h4>
+        <p>A simple role brief. That is all we need to get started.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h4>We pull from our talent pool</h4>
+        <p>Within 48 to 72 hours you get fully vetted, shortlisted candidates ready to interview.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h4>We handle everything else</h4>
+        <p>Interview coordination, offer management, contracts. You just pick the person you want.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h4>Repeat for every role</h4>
+        <p>No new fees. No new contracts. Just keep hiring.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing-block">
+    <div class="label">Pricing</div>
+    <h2>One flat annual fee. That is it.</h2>
+    <p>Most clients were already spending this on recruiters and TA salaries that were not working. We just make that same money work a lot harder.</p>
+    <div class="pricing-compare">
+      <div class="compare-item">
+        <div class="compare-label">What you spend now</div>
+        <div class="compare-val bad">$200K to $700K+ per year</div>
+      </div>
+      <div class="compare-item">
+        <div class="compare-label">What you pay with Wrnly</div>
+        <div class="compare-val good">One flat fee. Unlimited hires.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Ready to stop the bleeding?</h2>
+    <p>Let us show you exactly how this works for your team in a quick 20 minute call.</p>
+    <a href="https://www.linkedin.com/company/wrnly" target="_blank">Connect with us on LinkedIn</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Wrnly — Global Hiring, Simplified</span>
+    <span>linkedin.com/company/wrnly</span>
+  </div>
+
+</body>
+</html>
